@@ -13,6 +13,71 @@
       "additionalProperties": false,
       "properties": {
         "additionalArgs": {
+          "additionalProperties": {
+            "pattern": "^($|[^-])",
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "description": "Extra agent flags. Restricted to an allowlist of supported flags plus a grandfathered set of parameters already in customer use (2026-12-10 census); bind-host is bounded to the node-local link-local addresses, --endpoint to AWS EKS Auth endpoints across all partitions (commercial, GovCloud, China, EUSC, ISO; incl. FIPS, VPC-endpoint and dual-stack forms) so it cannot repoint where service-account tokens are sent, and --node-kubeconfig to an absolute file path so it cannot carry a URL. String values may not begin with '-' to prevent argv injection. A new key that affects token delivery, bind locality or trust must be value-restricted under 'properties'.",
+          "properties": {
+            "--bind-hosts": {
+              "enum": [
+                "169.254.170.23",
+                "[fd00:ec2::23]",
+                "fd00:ec2::23"
+              ],
+              "type": "string"
+            },
+            "--endpoint": {
+              "pattern": "^https://(vpce-[a-z0-9-]+\\.eks-auth(-fips)?\\.[a-z0-9-]+\\.vpce\\.(amazonaws\\.com(\\.cn)?|amazonaws\\.eu|c2s\\.ic\\.gov|sc2s\\.sgov\\.gov|cloud\\.adc-e\\.uk|csp\\.hci\\.ic\\.gov)|eks-auth(-fips)?\\.[a-z0-9-]+\\.(api\\.aws|amazonaws\\.com(\\.cn)?|api\\.amazonwebservices\\.com\\.cn|api\\.amazonwebservices\\.eu|amazonaws\\.eu|c2s\\.ic\\.gov|sc2s\\.sgov\\.gov|cloud\\.adc-e\\.uk|csp\\.hci\\.ic\\.gov))/?$",
+              "type": "string"
+            },
+            "--node-kubeconfig": {
+              "pattern": "^(|/[A-Za-z0-9._/-]*)$",
+              "type": "string"
+            },
+            "-b": {
+              "enum": [
+                "169.254.170.23",
+                "[fd00:ec2::23]",
+                "fd00:ec2::23"
+              ],
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "enum": [
+              "-b",
+              "--bind-hosts",
+              "-v",
+              "--verbosity",
+              "--metrics-port",
+              "--metrics-address",
+              "--probe-port",
+              "--max-service-qps",
+              "--max-cache-size",
+              "--max-credential-retention-before-renewal",
+              "--enable-imds-credentials",
+              "--rotate-credentials",
+              "-p",
+              "--port",
+              "-c",
+              "--cluster-name",
+              "--endpoint",
+              "--node-kubeconfig",
+              "enable-fips",
+              "http-proxy",
+              "https-proxy",
+              "no-proxy",
+              "bind_address",
+              "log-level",
+              "v"
+            ]
+          },
           "type": [
             "object",
             "null"
@@ -93,6 +158,22 @@
       "additionalProperties": false,
       "properties": {
         "additionalArgs": {
+          "additionalProperties": {
+            "pattern": "^($|[^-])",
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "description": "Extra init-container flags. The initialize subcommand only inherits --verbosity, so only that flag is permitted.",
+          "propertyNames": {
+            "enum": [
+              "-v",
+              "--verbosity"
+            ]
+          },
           "type": [
             "object",
             "null"
