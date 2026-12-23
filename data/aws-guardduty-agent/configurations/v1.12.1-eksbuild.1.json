@@ -7,8 +7,13 @@
       "properties": {
         "command": {
           "items": {
+            "enum": [
+              "/tmp/health-check"
+            ],
             "type": "string"
           },
+          "maxItems": 1,
+          "minItems": 1,
           "type": "array"
         }
       },

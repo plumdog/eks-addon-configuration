@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2019-09/schema",
+  "additionalProperties": false,
+  "description": "Configurable parameters for Mountpoint for S3 CSI Driver",
+  "properties": {
+    "node": {
+      "additionalProperties": false,
+      "properties": {
+        "nodeSelector": {
+          "default": null,
+          "description": "nodeSelector for S3 CSI Driver Node DaemonSet",
+          "properties": {},
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "podInfoOnMountCompat": {
+          "additionalProperties": false,
+          "properties": {
+            "enable": {
+              "default": false,
+              "description": "Enable `podInfoOnMount` on the CSIDriver object, a pre-requisite for pod authentication sources on k8s<=1.30",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "tolerateAllTaints": {
+          "default": false,
+          "description": "Mountpoint for S3 CSI Driver Pods will tolerate all taints and will be scheduled in all nodes",
+          "type": "boolean"
+        },
+        "tolerations": {
+          "default": [],
+          "items": {
+            "type": "object"
+          },
+          "title": "Tolerations for Mountpoint for S3 CSI Driver Pods",
+          "type": "array"
+        },
+        "updateStrategy": {
+          "default": {
+            "rollingUpdate": {
+              "maxUnavailable": 1
+            },
+            "type": "RollingUpdate"
+          },
+          "description": "Update strategy of the S3 CSI Driver Node DaemonSet (s3-csi-node), merged into the default and rendered into its `spec.updateStrategy`. The default replaces the node Pods one node at a time; set a higher `rollingUpdate.maxUnavailable` to replace more at once. Only `type: RollingUpdate` is supported. Mountpoint processes keep running while a node Pod is replaced, but the node can't mount or unmount volumes until the new Pod is ready.",
+          "properties": {
+            "type": {
+              "description": "Only RollingUpdate is supported for this add-on",
+              "enum": [
+                "RollingUpdate"
+              ]
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  "type": "object"
+}
