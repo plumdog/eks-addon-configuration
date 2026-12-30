@@ -3,7 +3,7 @@
   "type": "security",
   "addonVersions": [
     {
-      "addonVersion": "v3.2.0-eksbuild.1",
+      "addonVersion": "v4.0.0-eksbuild.1",
       "architecture": [
         "arm64",
         "amd64"
@@ -55,6 +55,64 @@
             "*"
           ],
           "defaultVersion": true
+        }
+      ],
+      "requiresConfiguration": false,
+      "requiresIamPermissions": false
+    },
+    {
+      "addonVersion": "v3.2.0-eksbuild.1",
+      "architecture": [
+        "arm64",
+        "amd64"
+      ],
+      "computeTypes": [
+        "ec2",
+        "auto",
+        "hybrid"
+      ],
+      "compatibilities": [
+        {
+          "clusterVersion": "1.37",
+          "platformVersions": [
+            "*"
+          ],
+          "defaultVersion": false
+        },
+        {
+          "clusterVersion": "1.36",
+          "platformVersions": [
+            "*"
+          ],
+          "defaultVersion": false
+        },
+        {
+          "clusterVersion": "1.35",
+          "platformVersions": [
+            "*"
+          ],
+          "defaultVersion": false
+        },
+        {
+          "clusterVersion": "1.34",
+          "platformVersions": [
+            "*"
+          ],
+          "defaultVersion": false
+        },
+        {
+          "clusterVersion": "1.33",
+          "platformVersions": [
+            "*"
+          ],
+          "defaultVersion": false
+        },
+        {
+          "clusterVersion": "1.32",
+          "platformVersions": [
+            "*"
+          ],
+          "defaultVersion": false
         },
         {
           "clusterVersion": "1.31",
